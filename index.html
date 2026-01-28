@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesuatu Untukmu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #fffaf0;
+            --accent-color: #d4a373;
+            --text-color: #5d5d5d;
+            --soft-pink: #f9dcc4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden; /* Mencegah scroll */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Background Decor */
+        .floating-icons i {
+            position: absolute;
+            color: var(--soft-pink);
+            opacity: 0.5;
+            animation: float 6s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(20deg); }
+        }
+
+        /* Slide System */
+        .slide {
+            display: none;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .slide.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #777;
+        }
+
+        .icon-main {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 163, 115, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            background: #bc6c25;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: absolute;
+            top: 20px;
+            display: flex;
+            gap: 5px;
+            width: 80%;
+        }
+
+        .prog-bar {
+            height: 3px;
+            flex: 1;
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+
+        .prog-bar.active { background: var(--accent-color); }
+
+    </style>
+</head>
+<body>
+
+    <div class="floating-icons">
+        <i class="fas fa-heart" style="top: 10%; left: 10%;"></i>
+        <i class="fas fa-star" style="top: 20%; right: 15%;"></i>
+        <i class="fas fa-dove" style="bottom: 15%; left: 20%;"></i>
+        <i class="fas fa-leaf" style="bottom: 20%; right: 10%;"></i>
+        <i class="fas fa-cloud" style="top: 50%; left: 5%;"></i>
+    </div>
+
+    <div class="progress-container">
+        <div class="prog-bar active"></div>
+        <div class="prog-bar" id="bar2"></div>
+        <div class="prog-bar" id="bar3"></div>
+    </div>
+
+    <div class="slide active" id="slide1">
+        <i class="fas fa-envelope-open-text icon-main"></i>
+        <h2>Hai Kamu...</h2>
+        <p>Ada sesuatu yang ingin aku sampaikan lewat surat kecil ini hehe</p>
+        <button onclick="nextSlide(2)">Buka Pesan</button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <i class="fas fa-sad-tear icon-main"></i>
+        <h2>Aku Menyesal</h2>
+        <p>Aku sadar, kata-kata dan sikapku kemarin nyakitin kamu dan bikin pandangan hubungan rendah.</p>
+        <button onclick="nextSlide(3)">Lanjut</button>
+    </div>
+
+    <div class="slide" id="slide3">
+        <i class="fas fa-heart icon-main"></i>
+        <h2>Maafin Aku?</h2>
+        <p>Aku bakal usaha lgi dan belajar lagi buat jaga sikap dan ucapan ke kamu. ✨</p>
+        <button onclick="finish()">Maaf ❤️</button>
+    </div>
+
+    <script>
+        function nextSlide(num) {
+            // Sembunyikan semua slide
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            
+            // Tampilkan slide yang dituju
+            document.getElementById('slide' + num).classList.add('active');
+            
+            // Update progress bar
+            if(num >= 2) document.getElementById('bar2').classList.add('active');
+            if(num >= 3) document.getElementById('bar3').classList.add('active');
+        }
+
+        function finish() {
+            alert("makasih udh bertahan sama aku😊");
+            location.reload(); // Reset ke awal
+        }
+    </script>
+
+</body>
+</html>
